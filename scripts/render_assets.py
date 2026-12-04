@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS, DATA = ROOT / "assets", ROOT / "data"
 PACKAGE = "mcp-remote"
 REPORT_DAY = dt.date(2026, 2, 17)           # private report to the maintainer (TIMELINE.md)
-TESTED = ("0.16.6", "14 NOV")               # the latest release run against loopback fixtures, and when (docs/research-2026-11-14 in the research repository)
-PATH_RELEASES = ("68", "0.1.32", "0.16.6")  # stable releases run that carry the discovery path: 58 in the 9 Oct dossier, 0.14.4 to 0.15.1 on 15 Oct, 0.15.2 and 0.16.0 on 3 Nov, 0.16.3 to 0.16.5 on 7 Nov, 0.16.6 on 14 Nov; the first and the last. npm lists 70 stable releases in that range; 0.16.1 and 0.16.2 were not run
+TESTED = ("0.17.4", "4 DEC")                # the latest release run against loopback fixtures, and when (docs/research-2026-12-04 in the research repository)
+PATH_RELEASES = ("72", "0.1.32", "0.17.4")  # stable releases run that carry the discovery path: 58 in the 9 Oct dossier, 0.14.4 to 0.15.1 on 15 Oct, 0.15.2 and 0.16.0 on 3 Nov, 0.16.3 to 0.16.5 on 7 Nov, 0.16.6 on 14 Nov, 0.16.7 on 19 Nov, 0.17.1 on 27 Nov, 0.17.2 on 29 Nov, 0.17.4 on 4 Dec; the first and the last. npm lists 77 stable releases in that range; 0.16.1, 0.16.2, 0.16.8, 0.17.0 and 0.17.3 were not run
 RECORDS = [  # id, board description (the CNA text, shortened); reserved ids carry no description until they publish
     ("CVE-2026-51996", "CODE EXECUTION · getServerUrlHash"),
     ("CVE-2026-51994", "SSRF · resource_metadata URL"),
@@ -141,6 +141,8 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
         ("6 NOV", "MATERIALIZE", "#40522 CATALOG QUERY VALIDATION · MERGED", "—", "ARRIVED", GREEN),
         ("9 NOV", "SIEMENS WINCC OA", "#38 PINNED BRIDGE EXAMPLES · MERGED", "—", "ARRIVED", GREEN),
         ("16 NOV", "GITHUB DOCS", "#46358 ATLASSIAN MCP OVER HTTP · MERGED", "—", "ARRIVED", GREEN),
+        ("1 DEC", "NVIDIA NEMO AGENT", "#2665 OAUTH CLIENT AND RESOURCE · MERGED", "—", "ARRIVED", GREEN),
+        ("1 DEC", "NVIDIA NEMO AGENT", "#2666 GRANTS SCOPED TO CLIENT · MERGED", "—", "ARRIVED", GREEN),
         ("2026", "COORD-HUB", "AGENT COORDINATION · HUMAN APPROVAL", "—", "BOARDING", GREEN),
     ]
     sections = [("DEPARTURES", "BREAKER · records that left the research", departures),
