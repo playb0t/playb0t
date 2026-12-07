@@ -76,7 +76,7 @@ def card(title: str, pr: str, line: str, stats: str, when: str, uid: str) -> str
 BUTTONS = [("RESEARCH", "five CVE records", "research"), ("MATRIX", "host measurements", "matrix"),
            ("IMPACT", "playb0t.com ledger", "impact"), ("WRITING", "articles", "writing")]
 CARDS = [
-    ("NVIDIA NeMo", "Agent Toolkit #2497", "Validate the token resource when no audience is configured; agreed first in issue #2484.", "+250 −10 · 9 files", "30 Oct 2026", "nvidia"),
+    ("NVIDIA NeMo", "Agent Toolkit · 4 pull requests", "MCP OAuth: token resource check, client and resource kept through the exchange, grants per registration, issuer check.", "+873 −131 · 30 files · 4 own issues closed", "30 Oct to 4 Dec 2026", "nvidia"),
     ("VS Code docs", "microsoft/vscode-docs #10542", "Documented how to set an OAuth client secret: it stays out of mcp.json, in VS Code's secret storage.", "+3 · 1 file", "29 Oct 2026", "vscode"),
     ("Supabase", "supabase/supabase #51646", "Moved the Devin MCP preset from an unpinned mcp-remote bridge to native HTTP configuration.", "+46 −38 · 4 files", "14 Oct 2026", "supabase"),
     ("Quarkus", "quarkusio/quarkus #57563", "The Dev UI's MCP panel generates a native Zed URL instead of an unpinned bridge.", "+1 −5 · 1 file", "21 Oct 2026", "quarkus"),
