@@ -123,15 +123,18 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
     departures = [(day_month(p) if p else "—", cid, d, sc, "PUBLISHED", WHITE) for p, cid, d, sc, _ in published]
     departures += [("—", cid, "RESERVED FOR THIS REQUEST · UNPUBLISHED", "—", "RESERVED", DIM) for cid in reserved]
     # The path line claims only what was run: when npm's latest is newer than the tested release, say which one was tested.
-    path_line = f"STILL FOLLOWS THE REPORTED PATH · {TESTED[1]}" if ver == TESTED[0] else f"LAST TESTED {TESTED[0]} · {TESTED[1]} · STILL FOLLOWS THE PATH"
+    # A newer release that has not been run gets no verdict of its own: the row names the last release run, in 41 cells.
+    tested_latest = ver == TESTED[0]
+    path_line = f"STILL FOLLOWS THE REPORTED PATH · {TESTED[1]}" if tested_latest else f"NOT RUN YET · LAST RUN {TESTED[0]} · {TESTED[1]}"
     departures += [
-        (day_month(snap["latest_published"]), f"MCP-REMOTE {ver}", path_line, "—", "NO FIX", AMBER),
+        (day_month(snap["latest_published"]), f"MCP-REMOTE {ver}", path_line, "—", "NO FIX" if tested_latest else "NOT RUN", AMBER),
         ("17 FEB", f"FIX FOR {TESTED[0]}", "EXPECTED FROM THE MAINTAINER SINCE 17 FEB", "—", f"DELAYED {days}D", AMBER),
     ]
     arrivals = [  # one row per project, the projects with several merges first; a single merge keeps its number
         ("4 DEC", "NVIDIA NEMO AGENT", "MCP OAUTH · 4 FIXES FROM 4 OWN ISSUES", "—", "ARRIVED ×4", GREEN),
         ("21 OCT", "QUARKUS", "SKILL WRITES IN BOUNDS · ZED NATIVE HTTP", "—", "ARRIVED ×2", GREEN),
         ("20 OCT", "DASHBOARD-ICONS", "NATIVE HTTP SETUP · OAUTH FOR BATCHES", "—", "ARRIVED ×2", GREEN),
+        ("7 DEC", "GRAFANA MCP", "#1817 UID IN THE TOOL CALL LOG · MERGED", "—", "ARRIVED", GREEN),
         ("16 NOV", "GITHUB DOCS", "#46358 ATLASSIAN MCP OVER HTTP · MERGED", "—", "ARRIVED", GREEN),
         ("9 NOV", "SIEMENS WINCC OA", "#38 PINNED BRIDGE EXAMPLES · MERGED", "—", "ARRIVED", GREEN),
         ("6 NOV", "MATERIALIZE", "#40522 CATALOG QUERY VALIDATION · MERGED", "—", "ARRIVED", GREEN),
@@ -139,17 +142,18 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
         ("26 OCT", "TENCENT WEKNORA", "#4363 VS CODE SETUP · PINNED FALLBACK", "—", "ARRIVED", GREEN),
         ("20 OCT", "ALIYUN IAC-CODE", "#390 DOCS EXAMPLE WITHOUT BRIDGE · MERGED", "—", "ARRIVED", GREEN),
         ("14 OCT", "SUPABASE #51646", "DEVIN PRESET TO NATIVE HTTP · MERGED", "—", "ARRIVED", GREEN),
+        ("3 MAR", "RTK", "#119 HOOK INTEGRITY CHECK · MERGED", "—", "ARRIVED", GREEN),
         ("2026", "COORD-HUB", "AGENT COORDINATION · HUMAN APPROVAL", "—", "BOARDING", GREEN),
     ]
     sections = [("DEPARTURES", "BREAKER · records that left the research", departures),
-                ("ARRIVALS", "BUILDER · what landed", arrivals)]
+                ("ARRIVALS", "BUILDER · 17 merged changes in 13 repositories", arrivals)]
     H = int(150 + sum(60 + 26 + ROW * len(r) for _, _, r in sections) + 40)
     ALPH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-·./ "
     dep_desc = "; ".join(f"{t} {r} {d} CISA {c} {s}" for t, r, d, c, s, _ in departures)
     arr_desc = "; ".join(f"{t} {r} {d} {s}" for t, r, d, c, s, _ in arrivals)
     desc = f"Alex Gercog, playb0t. Departures: {dep_desc}. Arrivals: {arr_desc}. {total:,} downloads since the private report; {days} days without a fix."
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="tb db" xml:space="preserve">',
-           '<title id="tb">Split-flap board: departures are the CVE records of the mcp-remote research and the open fix for the current release; arrivals are the merged pull requests in Supabase, dashboard-icons, Alibaba Cloud iac-code, Quarkus, Tencent WeKnora, VS Code docs, NVIDIA NeMo Agent Toolkit, Materialize, Siemens WinCC OA and GitHub docs, and coord-hub</title>',
+           '<title id="tb">Split-flap board: departures are the CVE records of the mcp-remote research and the open fix for the current release; arrivals are the merged pull requests in Supabase, dashboard-icons, Alibaba Cloud iac-code, Quarkus, Tencent WeKnora, VS Code docs, NVIDIA NeMo Agent Toolkit, Materialize, Siemens WinCC OA, GitHub docs, Grafana MCP and rtk, and coord-hub</title>',
            f'<desc id="db">{esc(desc)}</desc>',
            f'<rect width="{W}" height="{H}" rx="18" fill="#010607"/>',
            f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="14" fill="#031417" stroke="#0b3a40"/>',

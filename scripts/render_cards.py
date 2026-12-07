@@ -77,6 +77,8 @@ BUTTONS = [("RESEARCH", "five CVE records", "research"), ("MATRIX", "host measur
            ("IMPACT", "playb0t.com ledger", "impact"), ("WRITING", "articles", "writing")]
 CARDS = [
     ("NVIDIA NeMo", "Agent Toolkit · 4 pull requests", "MCP OAuth: token resource check, client and resource kept through the exchange, grants per registration, issuer check.", "+873 −131 · 30 files · 4 own issues closed", "30 Oct to 4 Dec 2026", "nvidia"),
+    ("Grafana MCP", "grafana/mcp-grafana #1817", "The tool call log keeps the caller's Grafana uid, so service accounts sharing user_id=0 can be told apart.", "+66 −2 · 5 files", "7 Dec 2026", "grafana"),
+    ("Materialize", "MaterializeInc/materialize #40522", "Catalog-only query validation in the MCP server. Carried into the maintainer's pull request and merged with me as co-author.", "+119 −27 · 2 files", "6 Nov 2026", "materialize"),
     ("VS Code docs", "microsoft/vscode-docs #10542", "Documented how to set an OAuth client secret: it stays out of mcp.json, in VS Code's secret storage.", "+3 · 1 file", "29 Oct 2026", "vscode"),
     ("Supabase", "supabase/supabase #51646", "Moved the Devin MCP preset from an unpinned mcp-remote bridge to native HTTP configuration.", "+46 −38 · 4 files", "14 Oct 2026", "supabase"),
     ("Quarkus", "quarkusio/quarkus #57563", "The Dev UI's MCP panel generates a native Zed URL instead of an unpinned bridge.", "+1 −5 · 1 file", "21 Oct 2026", "quarkus"),
