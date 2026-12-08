@@ -25,7 +25,7 @@
   <a href="https://github.com/MaterializeInc/materialize/pull/40522"><img src="assets/card-materialize.svg" width="49%" alt="MaterializeInc/materialize #40522, merged 6 November 2026: catalog-only query validation in the MCP server, merged with me as co-author."></a>
   <a href="https://github.com/microsoft/vscode-docs/pull/10542"><img src="assets/card-vscode.svg" width="49%" alt="microsoft/vscode-docs #10542, merged 29 October 2026: how to set an OAuth client secret."></a>
   <a href="https://github.com/supabase/supabase/pull/51646"><img src="assets/card-supabase.svg" width="49%" alt="supabase/supabase #51646, merged 14 October 2026: Devin MCP preset to native HTTP."></a>
-  <a href="https://github.com/quarkusio/quarkus/pull/57563"><img src="assets/card-quarkus.svg" width="49%" alt="quarkusio/quarkus #57563, merged 21 October 2026: Dev UI Zed panel to native HTTP."></a>
+  <a href="https://github.com/search?q=org%3Aquarkusio+author%3Aplayb0t+is%3Apr+is%3Amerged&type=pullrequests"><img src="assets/card-quarkus.svg" width="49%" alt="Quarkus, two pull requests merged on 21 October 2026: skill writes kept inside the skills directory in quarkus-agent-mcp, and the Dev UI Zed panel moved to a native URL in quarkus."></a>
 </p>
 
 | Where | Merged | Latest | What |
