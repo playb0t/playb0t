@@ -28,15 +28,6 @@
   <a href="https://github.com/quarkusio/quarkus/pull/57563"><img src="assets/card-quarkus.svg" width="49%" alt="quarkusio/quarkus #57563, merged 21 October 2026: Dev UI Zed panel to native HTTP."></a>
 </p>
 
-**Grafana · mcp-grafana.** Four changes to Grafana's MCP server, all opened and merged within 24 hours on 7 and 8 December 2026. They answer one question: which caller a request and its log line belong to.
-
-| Pull request | Opened to merged | What changed |
-| --- | --- | --- |
-| [#1817](https://github.com/grafana/mcp-grafana/pull/1817) | 25&nbsp;minutes | The tool call log keeps the caller's Grafana `uid`, so service accounts that share `user_id=0` no longer differ by login alone. |
-| [#1823](https://github.com/grafana/mcp-grafana/pull/1823) | 15&nbsp;hours | The log looks up the caller on every on-behalf-of call, so each line names its own caller and not the one cached first. |
-| [#1819](https://github.com/grafana/mcp-grafana/pull/1819) | 19&nbsp;hours | A new `identity_cached` field marks the log lines whose caller identity came from the cache. Closes my issue [#1818](https://github.com/grafana/mcp-grafana/issues/1818). |
-| [#1830](https://github.com/grafana/mcp-grafana/pull/1830) | 39&nbsp;minutes | Cached Grafana, Incident and Kubernetes clients no longer keep the on-behalf-of tokens of the request that created them: each request sends only the tokens it carries. |
-
 | Where | Merged | Latest | What |
 | --- | :---: | --- | --- |
 | **Grafana** · mcp-grafana | **4** | 8&nbsp;Dec&nbsp;2026 | The tool call log tells callers apart: the Grafana `uid` is kept, the caller is looked up on each on-behalf-of call, and a cached identity is marked. Cached clients send only the on-behalf-of tokens the request itself carries. [#1817](https://github.com/grafana/mcp-grafana/pull/1817) · [#1819](https://github.com/grafana/mcp-grafana/pull/1819) · [#1823](https://github.com/grafana/mcp-grafana/pull/1823) · [#1830](https://github.com/grafana/mcp-grafana/pull/1830) |
