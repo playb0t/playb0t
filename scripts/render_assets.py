@@ -134,9 +134,11 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
         path_line = f"PATH CODE SAME AS {TESTED[0]} RUN ON {TESTED[1]}"
     else:
         path_line = f"NOT RUN YET · LAST RUN {TESTED[0]} · {TESTED[1]}"
+    # The fix row makes the same claim as the path row: it names the latest release only when that release was run or compared, and the last release run otherwise.
+    fix_for = ver if tested_latest or same_code else TESTED[0]
     departures += [
         (day_month(snap["latest_published"]), f"MCP-REMOTE {ver}", path_line, "—", "NO FIX" if tested_latest or same_code else "NOT RUN", AMBER),
-        ("17 FEB", f"FIX FOR {ver}", "EXPECTED FROM THE MAINTAINER SINCE 17 FEB", "—", f"DELAYED {days}D", AMBER),
+        ("17 FEB", f"FIX FOR {fix_for}", "EXPECTED FROM THE MAINTAINER SINCE 17 FEB", "—", f"DELAYED {days}D", AMBER),
     ]
     arrivals = [  # one row per project, the projects with several merges first; a single merge keeps its number
         ("8 DEC", "GRAFANA MCP", "CALL LOG IDENTITY · ON-BEHALF-OF TOKENS", "—", "ARRIVED ×4", GREEN),
