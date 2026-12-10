@@ -52,7 +52,7 @@ def button(label: str, hint: str, uid: str) -> str:
 
 def card(title: str, pr: str, line: str, stats: str, when: str, uid: str) -> str:
     w, h = 640, 236
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)} {esc(pr)}, merged {esc(when)}: {esc(line)}. {esc(stats)}">',
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)} {esc(pr)}, merged {esc(when)}: {esc(line.rstrip("."))}. {esc(stats)}">',
            glow_defs(uid),
            f'<rect width="{w}" height="{h}" rx="14" fill="{BG}"/>',
            f'<path d="{panel(w, h, 34)}" fill="url(#s{uid})" stroke="{CYAN}" stroke-width="2" filter="url(#g{uid})"/>',

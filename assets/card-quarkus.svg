@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" role="img" aria-label="Quarkus quarkusio · 2 pull requests, merged 21 Oct 2026: Skill writes stay inside the skills directory. The Dev UI's MCP panel generates a native Zed URL.. +186 −12 · 3 files">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" role="img" aria-label="Quarkus quarkusio · 2 pull requests, merged 21 Oct 2026: Skill writes stay inside the skills directory. The Dev UI's MCP panel generates a native Zed URL. +186 −12 · 3 files">
 <defs><filter id="gquarkus" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="squarkus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062a2f"/><stop offset="1" stop-color="#04191c"/></linearGradient></defs>
 <rect width="640" height="236" rx="14" fill="#010607"/>
 <path d="M8 4 H606 L636 34 V228 H160 L146 232 H8 Z" fill="url(#squarkus)" stroke="#01fafa" stroke-width="2" filter="url(#gquarkus)"/>
