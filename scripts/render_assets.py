@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS, DATA = ROOT / "assets", ROOT / "data"
 PACKAGE = "mcp-remote"
 REPORT_DAY = dt.date(2026, 2, 17)           # private report to the maintainer (TIMELINE.md)
-TESTED = ("0.18.1", "9 DEC")                # the latest release run against loopback fixtures, and when (docs/research-2026-12-09 in the research repository)
+TESTED = ("0.18.3", "12 DEC")               # the latest release run against loopback fixtures, and when (docs/research-2026-12-12 in the research repository)
 SAME_CODE = {}                              # a later release, not run -> the run release it was compared with file by file. An entry counts only while its value is the release in TESTED; empty while the latest release is the one in TESTED
-PATH_RELEASES = ("74", "0.1.32", "0.18.1")  # stable releases run that carry the discovery path: 58 in the 9 Oct dossier, 0.14.4 to 0.15.1 on 15 Oct, 0.15.2 and 0.16.0 on 3 Nov, 0.16.3 to 0.16.5 on 7 Nov, 0.16.6 on 14 Nov, 0.16.7 on 19 Nov, 0.17.1 on 27 Nov, 0.17.2 on 29 Nov, 0.17.4 on 4 Dec, 0.18.0 on 7 Dec, 0.18.1 on 9 Dec; the first and the last. npm lists 80 stable releases in that range; 0.16.1, 0.16.2, 0.16.8, 0.17.0, 0.17.3 and 0.17.5 were not run
+PATH_RELEASES = ("75", "0.1.32", "0.18.3")  # stable releases run that carry the discovery path: 58 in the 9 Oct dossier, 0.14.4 to 0.15.1 on 15 Oct, 0.15.2 and 0.16.0 on 3 Nov, 0.16.3 to 0.16.5 on 7 Nov, 0.16.6 on 14 Nov, 0.16.7 on 19 Nov, 0.17.1 on 27 Nov, 0.17.2 on 29 Nov, 0.17.4 on 4 Dec, 0.18.0 on 7 Dec, 0.18.1 on 9 Dec, 0.18.3 on 12 Dec; the first and the last. npm lists 82 stable releases in that range; 0.16.1, 0.16.2, 0.16.8, 0.17.0, 0.17.3, 0.17.5 and 0.18.2 were not run
 RECORDS = [  # id, board description (the CNA text, shortened); reserved ids carry no description until they publish
     ("CVE-2026-51996", "CODE EXECUTION · getServerUrlHash"),
     ("CVE-2026-51994", "SSRF · resource_metadata URL"),
@@ -143,7 +143,7 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
     arrivals = [  # one row per project, the projects with several merges first; a single merge keeps its number
         ("9 DEC", "GRAFANA MCP", "CALL LOG · ON-BEHALF-OF TOKENS · RENDER", "—", "ARRIVED ×5", GREEN),
         ("4 DEC", "NVIDIA NEMO AGENT", "MCP OAUTH · 4 FIXES FROM 4 OWN ISSUES", "—", "ARRIVED ×4", GREEN),
-        ("10 DEC", "ORACLE MCP", "CONTAINER ENTRY POINT · PODMAN VERSION", "—", "ARRIVED ×2", GREEN),
+        ("11 DEC", "ORACLE MCP", "ENTRY POINT · PODMAN CHECK · OAUTH URLS", "—", "ARRIVED ×3", GREEN),
         ("21 OCT", "QUARKUS", "SKILL WRITES IN BOUNDS · ZED NATIVE HTTP", "—", "ARRIVED ×2", GREEN),
         ("20 OCT", "DASHBOARD-ICONS", "NATIVE HTTP SETUP · OAUTH FOR BATCHES", "—", "ARRIVED ×2", GREEN),
         ("16 NOV", "GITHUB DOCS", "#46358 ATLASSIAN MCP OVER HTTP · MERGED", "—", "ARRIVED", GREEN),
@@ -157,7 +157,7 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
         ("2026", "COORD-HUB", "AGENT COORDINATION · HUMAN APPROVAL", "—", "BOARDING", GREEN),
     ]
     sections = [("DEPARTURES", "BREAKER · records that left the research", departures),
-                ("ARRIVALS", "BUILDER · 23 merged changes in 14 repositories", arrivals)]
+                ("ARRIVALS", "BUILDER · 24 merged changes in 14 repositories", arrivals)]
     H = int(150 + sum(60 + 26 + ROW * len(r) for _, _, r in sections) + 40)
     ALPH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-·./ "
     dep_desc = "; ".join(f"{t} {r} {d} CISA {c} {s}" for t, r, d, c, s, _ in departures)
