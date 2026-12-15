@@ -77,7 +77,7 @@ BUTTONS = [("RESEARCH", "five CVE records", "research"), ("MATRIX", "host measur
            ("IMPACT", "playb0t.com ledger", "impact"), ("WRITING", "articles", "writing")]
 CARDS = [
     ("NVIDIA NeMo", "Agent Toolkit · 4 pull requests", "MCP OAuth: token resource check, client and resource kept through the exchange, grants per registration, issuer check.", "+873 −131 · 30 files · 4 own issues closed", "30 Oct to 4 Dec 2026", "nvidia"),
-    ("Grafana MCP", "mcp-grafana · 5 pull requests", "Tool call log tells callers apart. Cached clients send only the request's tokens. Render variables checked.", "+423 −39 · 11 files · 1 own issue closed", "7 to 9 Dec 2026", "grafana"),
+    ("Grafana MCP", "mcp-grafana · 6 pull requests", "Tool call log tells callers apart. Cached clients send only the request's tokens. Render inputs and results checked.", "+479 −54 · 11 files · 1 own issue closed", "7 to 15 Dec 2026", "grafana"),
     ("Oracle MCP", "oracle/mcp · 3 pull requests", "Containers start from the installed entry point. JS sandbox asks for Podman 6.1.0+. Java toolkit honors the OAuth URLs.", "+1007 −28 · 22 files · 3 own issues closed", "9 to 11 Dec 2026", "oracle"),
     ("VS Code docs", "microsoft/vscode-docs #10542", "Documented how to set an OAuth client secret: it stays out of mcp.json, in VS Code's secret storage.", "+3 · 1 file", "29 Oct 2026", "vscode"),
     ("Supabase", "supabase/supabase #51646", "Moved the Devin MCP preset from an unpinned mcp-remote bridge to native HTTP configuration.", "+46 −38 · 4 files", "14 Oct 2026", "supabase"),
