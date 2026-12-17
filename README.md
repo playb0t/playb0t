@@ -108,6 +108,7 @@ A local coordination layer for existing AI agents operated by different people: 
 
 ## Writing
 
+- [Follow the Fact: The Eleven Minutes Nobody Read](https://www.linkedin.com/pulse/follow-fact-eleven-minutes-nobody-read-alex-gercog-41auc/) · December 2026
 - [Follow the Grant: Thirteen Handoffs Where MCP Breaks, and the Diffs That Fixed Them](https://www.linkedin.com/pulse/follow-grant-thirteen-handoffs-where-mcp-breaks-diffs-alex-gercog-n63xc/) · December 2026
 - [The Age of Bare Wires: Why the Whole Industry Rushed to Adopt MCP Without Ever Understanding What It Was Holding](https://www.linkedin.com/pulse/age-bare-wires-why-whole-industry-rushed-adopt-mcp-without-gercog-enepc/) · November 2026
 - [Maritime Salvage Law and Quiet Looting: What Happens When a Corporation Steals Your Blueprint Through an Open Window](https://www.linkedin.com/pulse/maritime-salvage-law-quiet-looting-what-happens-when-steals-gercog-1s3sc/) · November 2026
