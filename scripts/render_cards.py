@@ -50,13 +50,13 @@ def button(label: str, hint: str, uid: str) -> str:
         "</svg>"])
 
 
-def card(title: str, pr: str, line: str, stats: str, when: str, uid: str) -> str:
+def card(title: str, pr: str, line: str, stats: str, when: str, uid: str, label: str = "MERGED") -> str:
     w, h = 640, 236
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)} {esc(pr)}, merged {esc(when)}: {esc(line.rstrip("."))}. {esc(stats)}">',
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)} {esc(pr)}, {label.lower()} {esc(when)}: {esc(line.rstrip("."))}. {esc(stats)}">',
            glow_defs(uid),
            f'<rect width="{w}" height="{h}" rx="14" fill="{BG}"/>',
            f'<path d="{panel(w, h, 34)}" fill="url(#s{uid})" stroke="{CYAN}" stroke-width="2" filter="url(#g{uid})"/>',
-           f'<text x="34" y="46" font-family="{SANS}" font-size="15" font-weight="700" fill="{CYAN}" letter-spacing="3">MERGED · {esc(when.upper())}</text>',
+           f'<text x="34" y="46" font-family="{SANS}" font-size="15" font-weight="700" fill="{CYAN}" letter-spacing="3">{label} · {esc(when.upper())}</text>',
            glitch_text(32, 98, title, 36, HEAVY),
            f'<text x="34" y="134" font-family="{SANS}" font-size="20" font-weight="600" fill="{ICE}">{esc(pr)}</text>']
     words, rows, cur = line.split(), [], ""
@@ -85,12 +85,21 @@ CARDS = [
 ]
 
 
+# The research half: records and advisories, each with its own label in place of MERGED.
+RESEARCH_CARDS = [
+    ("CVE records", "mcp-remote · 5 published records", "Five CVE records published by MITRE for my research into the mcp-remote OAuth bridge. Seven advisories stand behind them.", "51994 · 51995 · 51996 · 51997 · 52001", "24 Sep 2026", "cve", "PUBLISHED"),
+    ("GitHub Advisory", "advisory-database · 3 of 5 advisories", "Package mappings accepted for three CVE records. The advisories are GitHub-reviewed, with analyst credit.", "#10204 · #10205 · #10208", "21 Dec 2026", "ghsa", "REVIEWED"),
+]
+
+
 def main() -> None:
     for label, hint, uid in BUTTONS:
         (ASSETS / f"btn-{uid}.svg").write_text(button(label, hint, uid) + "\n", encoding="utf-8", newline="\n")
     for title, pr, line, stats, when, uid in CARDS:
         (ASSETS / f"card-{uid}.svg").write_text(card(title, pr, line, stats, when, uid) + "\n", encoding="utf-8", newline="\n")
-    print(f"{len(BUTTONS)} buttons, {len(CARDS)} cards")
+    for title, pr, line, stats, when, uid, label in RESEARCH_CARDS:
+        (ASSETS / f"card-{uid}.svg").write_text(card(title, pr, line, stats, when, uid, label) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(BUTTONS)} buttons, {len(CARDS)} cards, {len(RESEARCH_CARDS)} research cards")
 
 
 if __name__ == "__main__":

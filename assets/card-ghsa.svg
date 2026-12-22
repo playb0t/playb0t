@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" role="img" aria-label="GitHub Advisory advisory-database · 3 of 5 advisories, reviewed 21 Dec 2026: Package mappings accepted for three CVE records. The advisories are GitHub-reviewed, with analyst credit. #10204 · #10205 · #10208">
+<defs><filter id="gghsa" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="sghsa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062a2f"/><stop offset="1" stop-color="#04191c"/></linearGradient></defs>
+<rect width="640" height="236" rx="14" fill="#010607"/>
+<path d="M8 4 H606 L636 34 V228 H160 L146 232 H8 Z" fill="url(#sghsa)" stroke="#01fafa" stroke-width="2" filter="url(#gghsa)"/>
+<text x="34" y="46" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#01fafa" letter-spacing="3">REVIEWED · 21 DEC 2026</text>
+<text x="30" y="98" font-family="'Arial Black', 'Segoe UI Black', Arial, sans-serif" font-size="36" font-weight="900" font-style="italic" fill="#fd0000" opacity="0.85">GitHub Advisory</text><text x="34" y="98" font-family="'Arial Black', 'Segoe UI Black', Arial, sans-serif" font-size="36" font-weight="900" font-style="italic" fill="#01fafa" opacity="0.85">GitHub Advisory</text><text x="32" y="98" font-family="'Arial Black', 'Segoe UI Black', Arial, sans-serif" font-size="36" font-weight="900" font-style="italic" fill="#e6fbfd">GitHub Advisory</text>
+<text x="34" y="134" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#e6fbfd">advisory-database · 3 of 5 advisories</text>
+<text x="34" y="164" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#7fb5bd">Package mappings accepted for three CVE records. The</text>
+<text x="34" y="188" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#7fb5bd">advisories are GitHub-reviewed, with analyst credit.</text>
+<text x="600" y="210" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#01fafa" text-anchor="end" letter-spacing="1">#10204 · #10205 · #10208</text>
+</svg>
