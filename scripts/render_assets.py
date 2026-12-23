@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS, DATA = ROOT / "assets", ROOT / "data"
 PACKAGE = "mcp-remote"
 REPORT_DAY = dt.date(2026, 2, 17)           # private report to the maintainer (TIMELINE.md)
-TESTED = ("0.19.0", "17 DEC")               # the latest release run against loopback fixtures, and when (docs/research-2026-12-17 in the research repository)
+TESTED = ("0.19.1", "23 DEC")               # the latest release run against loopback fixtures, and when (docs/research-2026-12-23 in the research repository)
 SAME_CODE = {}                              # a later release, not run -> the run release it was compared with file by file. An entry counts only while its value is the release in TESTED; empty while the latest release is the one in TESTED
-PATH_RELEASES = ("77", "0.1.32", "0.19.0")  # stable releases run that carry the discovery path: 58 in the 9 Oct dossier, 0.14.4 to 0.15.1 on 15 Oct, 0.15.2 and 0.16.0 on 3 Nov, 0.16.3 to 0.16.5 on 7 Nov, 0.16.6 on 14 Nov, 0.16.7 on 19 Nov, 0.17.1 on 27 Nov, 0.17.2 on 29 Nov, 0.17.4 on 4 Dec, 0.18.0 on 7 Dec, 0.18.1 on 9 Dec, 0.18.3 on 12 Dec, 0.18.4 and 0.19.0 on 17 Dec; the first and the last. npm lists 84 stable releases in that range; 0.16.1, 0.16.2, 0.16.8, 0.17.0, 0.17.3, 0.17.5 and 0.18.2 were not run
+PATH_RELEASES = ("78", "0.1.32", "0.19.1")  # stable releases run that carry the discovery path: 58 in the 9 Oct dossier, 0.14.4 to 0.15.1 on 15 Oct, 0.15.2 and 0.16.0 on 3 Nov, 0.16.3 to 0.16.5 on 7 Nov, 0.16.6 on 14 Nov, 0.16.7 on 19 Nov, 0.17.1 on 27 Nov, 0.17.2 on 29 Nov, 0.17.4 on 4 Dec, 0.18.0 on 7 Dec, 0.18.1 on 9 Dec, 0.18.3 on 12 Dec, 0.18.4 and 0.19.0 on 17 Dec, 0.19.1 on 23 Dec; the first and the last. npm lists 85 stable releases in that range; 0.16.1, 0.16.2, 0.16.8, 0.17.0, 0.17.3, 0.17.5 and 0.18.2 were not run
 RECORDS = [  # id, board description (the CNA text, shortened); reserved ids carry no description until they publish
     ("CVE-2026-51996", "CODE EXECUTION · getServerUrlHash"),
     ("CVE-2026-51994", "SSRF · resource_metadata URL"),
