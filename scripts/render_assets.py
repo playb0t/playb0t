@@ -142,9 +142,8 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
     ]
     arrivals = [  # one row per project, the projects with several merges first; a single merge keeps its number
         ("17 DEC", "GRAFANA MCP", "CALL LOG · CALLER TOKENS · RENDER · TIME", "—", "ARRIVED ×7", GREEN),
-        ("16 DEC", "ORACLE MCP", "CONTAINERS · PODMAN CLEANUP · OAUTH URLS", "—", "ARRIVED ×4", GREEN),
+        ("23 DEC", "ORACLE MCP/LOCUS", "CONTAINERS · PODMAN · OAUTH URLS · RESUME", "—", "ARRIVED ×6", GREEN),
         ("4 DEC", "NVIDIA NEMO AGENT", "MCP OAUTH · 4 FIXES FROM 4 OWN ISSUES", "—", "ARRIVED ×4", GREEN),
-        ("23 DEC", "ORACLE LOCUS", "RESUME REPEATED ID · CHECKPOINT TIES", "—", "ARRIVED ×2", GREEN),
         ("21 OCT", "QUARKUS", "SKILL WRITES IN BOUNDS · ZED NATIVE HTTP", "—", "ARRIVED ×2", GREEN),
         ("20 OCT", "DASHBOARD-ICONS", "NATIVE HTTP SETUP · OAUTH FOR BATCHES", "—", "ARRIVED ×2", GREEN),
         ("17 DEC", "WARP DOCS", "#971 PINNED BRIDGE EXAMPLES · MERGED", "—", "ARRIVED", GREEN),
