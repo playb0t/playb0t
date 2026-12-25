@@ -78,7 +78,7 @@ BUTTONS = [("RESEARCH", "five CVE records", "research"), ("MATRIX", "host measur
 CARDS = [
     ("NVIDIA NeMo", "Agent Toolkit · 4 pull requests", "MCP OAuth: token resource check, client and resource kept through the exchange, grants per registration, issuer check.", "+873 −131 · 30 files · 4 own issues closed", "30 Oct to 4 Dec 2026", "nvidia"),
     ("Grafana MCP", "mcp-grafana · 7 pull requests", "Tool call log tells callers apart. Tokens stay with their request. Renders checked. Returned log times work as bounds.", "+583 −54 · 15 files · 1 own issue closed", "7 to 17 Dec 2026", "grafana"),
-    ("Oracle", "oracle/mcp, oracle/locus · 6 pull requests", "MCP: containers, Podman sandbox checks and OAuth URLs fixed. Locus: resume runs a call with a repeated ID; last save wins.", "+1536 −47 · 28 files · 6 own issues closed", "9 to 23 Dec 2026", "oracle"),
+    ("Oracle", "oracle/mcp, oracle/locus · 9 pull requests", "MCP: containers, Podman sandbox checks and OAuth URLs fixed. Locus: five fixes in resume, checkpoints and the ledger.", "+2167 −93 · 38 files · 9 own issues closed", "9 to 25 Dec 2026", "oracle"),
     ("VS Code docs", "microsoft/vscode-docs #10542", "Documented how to set an OAuth client secret: it stays out of mcp.json, in VS Code's secret storage.", "+3 · 1 file", "29 Oct 2026", "vscode"),
     ("Supabase", "supabase/supabase #51646", "Moved the Devin MCP preset from an unpinned mcp-remote bridge to native HTTP configuration.", "+46 −38 · 4 files", "14 Oct 2026", "supabase"),
     ("Quarkus", "quarkusio · 2 pull requests", "Skill writes stay inside the skills directory. The Dev UI's MCP panel generates a native Zed URL.", "+186 −12 · 3 files", "21 Oct 2026", "quarkus"),

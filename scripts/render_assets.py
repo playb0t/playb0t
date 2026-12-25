@@ -141,8 +141,8 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
         ("17 FEB", f"FIX FOR {fix_for}", "EXPECTED FROM THE MAINTAINER SINCE 17 FEB", "—", f"DELAYED {days}D", AMBER),
     ]
     arrivals = [  # one row per project, the projects with several merges first; a single merge keeps its number
+        ("25 DEC", "ORACLE MCP/LOCUS", "CONTAINERS · PODMAN · OAUTH URLS · RESUME", "—", "ARRIVED ×9", GREEN),
         ("17 DEC", "GRAFANA MCP", "CALL LOG · CALLER TOKENS · RENDER · TIME", "—", "ARRIVED ×7", GREEN),
-        ("23 DEC", "ORACLE MCP/LOCUS", "CONTAINERS · PODMAN · OAUTH URLS · RESUME", "—", "ARRIVED ×6", GREEN),
         ("4 DEC", "NVIDIA NEMO AGENT", "MCP OAUTH · 4 FIXES FROM 4 OWN ISSUES", "—", "ARRIVED ×4", GREEN),
         ("21 OCT", "QUARKUS", "SKILL WRITES IN BOUNDS · ZED NATIVE HTTP", "—", "ARRIVED ×2", GREEN),
         ("20 OCT", "DASHBOARD-ICONS", "NATIVE HTTP SETUP · OAUTH FOR BATCHES", "—", "ARRIVED ×2", GREEN),
@@ -159,7 +159,7 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
         ("2026", "COORD-HUB", "AGENT COORDINATION · HUMAN APPROVAL", "—", "BOARDING", GREEN),
     ]
     sections = [("DEPARTURES", "BREAKER · records that left the research", departures),
-                ("ARRIVALS", "BUILDER · 31 merged changes in 17 repositories", arrivals)]
+                ("ARRIVALS", "BUILDER · 34 merged changes in 17 repositories", arrivals)]
     H = int(150 + sum(60 + 26 + ROW * len(r) for _, _, r in sections) + 40)
     ALPH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-·./ "
     dep_desc = "; ".join(f"{t} {r} {d} CISA {c} {s}" for t, r, d, c, s, _ in departures)
