@@ -87,6 +87,8 @@ Verification behind the table. Oracle MCP: four container images built with Podm
 
 </details>
 
+Outside that count: FastMCP [#7806](https://github.com/PrefectHQ/fastmcp/pull/7806) merged on 25 December 2026 with me as co-author. It closes my report [#6817](https://github.com/PrefectHQ/fastmcp/issues/6817): through `StatefulProxyClient`, one concurrent call's progress reached another call's handler. Each call now gets its own progress handler.
+
 Earlier steps on the same line: [UltraRAG #538](https://github.com/OpenBMB/UltraRAG/pull/538) fixed the remote-MCP launch I reported within 27 hours and credited the report; my Appwrite report [#14465](https://github.com/appwrite/appwrite/issues/14465) is open, with the fix filed as pull request [#15241](https://github.com/appwrite/appwrite/pull/15241).
 
 ## How I work
