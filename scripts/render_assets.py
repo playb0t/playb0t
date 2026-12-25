@@ -3,10 +3,11 @@
     python scripts/render_assets.py            # read the saved snapshot in data/
     python scripts/render_assets.py --live     # refresh data/ from npm and the CVE API first (the daily workflow)
 
-Standard library only. Writes assets/board.svg and data/snapshot.json. Every number on the board comes
-from the snapshot, so the page and the data cannot drift apart: downloads, the latest upstream version and
-its date come from npm; each record's state (PUBLISHED / RESERVED), publication date and CISA-ADP score
-come from the CVE Services API. A record that fails to load keeps its previous snapshot entry.
+Standard library only. Writes assets/board.svg and data/snapshot.json. The live numbers of the board come
+from the snapshot: downloads, the latest upstream version and its date come from npm; each record's state
+(PUBLISHED / RESERVED), publication date and CISA-ADP score come from the CVE Services API. A record that
+fails to load keeps its previous snapshot entry. The arrivals half, its counts, the release last run and the
+research figures of the ticker are written in this script and change with a commit.
 Animation is SMIL inside the SVG; GitHub renders it, and a renderer without SMIL shows the final board.
 """
 from __future__ import annotations
@@ -144,13 +145,13 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
         ("25 DEC", "ORACLE MCP/LOCUS", "CONTAINERS · PODMAN · OAUTH URLS · RESUME", "—", "ARRIVED ×9", GREEN),
         ("17 DEC", "GRAFANA MCP", "CALL LOG · CALLER TOKENS · RENDER · TIME", "—", "ARRIVED ×7", GREEN),
         ("4 DEC", "NVIDIA NEMO AGENT", "MCP OAUTH · 4 FIXES FROM 4 OWN ISSUES", "—", "ARRIVED ×4", GREEN),
-        ("21 OCT", "QUARKUS", "SKILL WRITES IN BOUNDS · ZED NATIVE HTTP", "—", "ARRIVED ×2", GREEN),
+        ("21 OCT", "QUARKUS", "SKILL WRITE GUARDS · ZED NATIVE URL", "—", "ARRIVED ×2", GREEN),
         ("20 OCT", "DASHBOARD-ICONS", "NATIVE HTTP SETUP · OAUTH FOR BATCHES", "—", "ARRIVED ×2", GREEN),
         ("17 DEC", "WARP DOCS", "#971 PINNED BRIDGE EXAMPLES · MERGED", "—", "ARRIVED", GREEN),
         ("23 NOV", "NORTHSTAR AGENT", "#131 BRIDGE REVIEW WARNING · MERGED", "—", "ARRIVED", GREEN),
         ("16 NOV", "GITHUB DOCS", "#46358 ATLASSIAN MCP OVER HTTP · MERGED", "—", "ARRIVED", GREEN),
         ("9 NOV", "SIEMENS WINCC OA", "#38 PINNED BRIDGE EXAMPLES · MERGED", "—", "ARRIVED", GREEN),
-        ("6 NOV", "MATERIALIZE", "#40522 CATALOG QUERY VALIDATION · MERGED", "—", "ARRIVED", GREEN),
+        ("6 NOV", "MATERIALIZE", "#40522 CATALOG VALIDATION · CO-AUTHOR", "—", "ARRIVED", GREEN),
         ("29 OCT", "VS CODE DOCS", "#10542 OAUTH CLIENT SECRET · MERGED", "—", "ARRIVED", GREEN),
         ("26 OCT", "TENCENT WEKNORA", "#4363 VS CODE SETUP · PINNED FALLBACK", "—", "ARRIVED", GREEN),
         ("20 OCT", "ALIYUN IAC-CODE", "#390 DOCS EXAMPLE WITHOUT BRIDGE · MERGED", "—", "ARRIVED", GREEN),
@@ -166,7 +167,7 @@ def board_svg(snap: dict, total: int, last_day: str, days: int) -> str:
     arr_desc = "; ".join(f"{t} {r} {d} {s}" for t, r, d, c, s, _ in arrivals)
     desc = f"Alex Gercog, playb0t. Departures: {dep_desc}. Arrivals: {arr_desc}. {total:,} downloads since the private report; {days} days without a fix."
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="tb db" xml:space="preserve">',
-           '<title id="tb">Split-flap board: departures are the CVE records of the mcp-remote research and the open fix for the current release; arrivals are the merged pull requests in Supabase, dashboard-icons, Alibaba Cloud iac-code, Quarkus, Tencent WeKnora, VS Code docs, NVIDIA NeMo Agent Toolkit, Materialize, Siemens WinCC OA, GitHub docs, Northstar Agent OS, Warp docs, Grafana MCP, Oracle MCP, Oracle Locus and rtk, and coord-hub</title>',
+           '<title id="tb">Split-flap board: departures are the CVE records of the mcp-remote research and the open fix for the current release; arrivals are the merged changes in Supabase, dashboard-icons, Alibaba Cloud iac-code, Quarkus, Tencent WeKnora, VS Code docs, NVIDIA NeMo Agent Toolkit, Materialize, Siemens WinCC OA, GitHub docs, Northstar Agent OS, Warp docs, Grafana MCP, Oracle MCP, Oracle Locus and rtk, and coord-hub</title>',
            f'<desc id="db">{esc(desc)}</desc>',
            f'<rect width="{W}" height="{H}" rx="18" fill="#010607"/>',
            f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="14" fill="#031417" stroke="#0b3a40"/>',

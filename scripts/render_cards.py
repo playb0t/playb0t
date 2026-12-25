@@ -1,4 +1,4 @@
-"""Render the profile's neon panels: link buttons and merged-pull-request cards.
+"""Render the profile's neon panels: link buttons, merged-pull-request cards and the two research cards.
 
     python scripts/render_cards.py
 
@@ -78,17 +78,17 @@ BUTTONS = [("RESEARCH", "five CVE records", "research"), ("MATRIX", "host measur
 CARDS = [
     ("NVIDIA NeMo", "Agent Toolkit · 4 pull requests", "MCP OAuth: token resource check, client and resource kept through the exchange, grants per registration, issuer check.", "+873 −131 · 30 files · 4 own issues closed", "30 Oct to 4 Dec 2026", "nvidia"),
     ("Grafana MCP", "mcp-grafana · 7 pull requests", "Tool call log tells callers apart. Tokens stay with their request. Renders checked. Returned log times work as bounds.", "+583 −54 · 15 files · 1 own issue closed", "7 to 17 Dec 2026", "grafana"),
-    ("Oracle", "oracle/mcp, oracle/locus · 9 pull requests", "MCP: containers, Podman sandbox checks and OAuth URLs fixed. Locus: five fixes in resume, checkpoints and the ledger.", "+2167 −93 · 38 files · 9 own issues closed", "9 to 25 Dec 2026", "oracle"),
+    ("Oracle", "oracle/mcp, oracle/locus · 9 pull requests", "MCP: containers, Podman sandbox checks and OAuth URLs fixed. Locus: five fixes in resume, checkpoints and the ledger.", "+2167 −93 · 32 files · 9 own issues closed", "9 to 25 Dec 2026", "oracle"),
     ("VS Code docs", "microsoft/vscode-docs #10542", "Documented how to set an OAuth client secret: it stays out of mcp.json, in VS Code's secret storage.", "+3 · 1 file", "29 Oct 2026", "vscode"),
     ("Supabase", "supabase/supabase #51646", "Moved the Devin MCP preset from an unpinned mcp-remote bridge to native HTTP configuration.", "+46 −38 · 4 files", "14 Oct 2026", "supabase"),
-    ("Quarkus", "quarkusio · 2 pull requests", "Skill writes stay inside the skills directory. The Dev UI's MCP panel generates a native Zed URL.", "+186 −12 · 3 files", "21 Oct 2026", "quarkus"),
+    ("Quarkus", "quarkusio · 2 pull requests", "Skill writes are guarded against dot segments and directory links. The Dev UI's MCP panel generates a native Zed URL.", "+186 −12 · 3 files", "21 Oct 2026", "quarkus"),
 ]
 
 
 # The research half: records and advisories, each with its own label in place of MERGED.
 RESEARCH_CARDS = [
-    ("CVE records", "mcp-remote · 5 published records", "Five CVE records published by MITRE for my research into the mcp-remote OAuth bridge. Seven advisories stand behind them.", "51994 · 51995 · 51996 · 51997 · 52001", "24 Sep 2026", "cve", "PUBLISHED"),
-    ("GitHub Advisory", "advisory-database · 3 of 5 advisories", "Package mappings accepted for three CVE records. The advisories are GitHub-reviewed, with analyst credit.", "#10204 · #10205 · #10208", "21 Dec 2026", "ghsa", "REVIEWED"),
+    ("CVE records", "mcp-remote · 5 published records", "Five CVE records published by MITRE for my research into the mcp-remote OAuth bridge: five of my seven advisories.", "51994 · 51995 · 51996 · 51997 · 52001", "24 Sep 2026", "cve", "PUBLISHED"),
+    ("GitHub Advisory", "advisory-database · 3 of 5 advisories", "Package mappings merged for three CVE records, with analyst credit. One is published under PyPI; my correction is open.", "#10204 · #10205 · #10208", "21 Dec 2026", "ghsa", "REVIEWED"),
 ]
 
 
