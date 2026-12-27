@@ -1,5 +1,5 @@
 {
- "read_at_utc": "2026-12-26T13:24:30+00:00",
+ "read_at_utc": "2026-12-27T13:35:20+00:00",
  "package": "mcp-remote",
  "daily": [
   {
@@ -1249,10 +1249,14 @@
   {
    "downloads": 222988,
    "day": "2026-12-25"
+  },
+  {
+   "downloads": 176586,
+   "day": "2026-12-26"
   }
  ],
- "latest_version": "0.19.1",
- "latest_published": "2026-12-23",
+ "latest_version": "0.20.0",
+ "latest_published": "2026-12-26",
  "records": {
   "CVE-2026-51996": {
    "state": "PUBLISHED",
